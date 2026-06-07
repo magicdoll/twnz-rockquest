@@ -1,0 +1,1117 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>RockQuest — คู่มือระบบฉบับสมบูรณ์</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+Thai:wght@400;600;700;800;900&family=Noto+Sans:wght@400;600;700;800;900&display=swap');
+
+  :root {
+    --pink: #ec4899;
+    --purple: #a855f7;
+    --indigo: #6366f1;
+    --amber: #f59e0b;
+    --green: #22c55e;
+    --blue: #3b82f6;
+    --dark: #1e1b4b;
+    --bg: #fdf4ff;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'Noto Sans Thai', 'Noto Sans', sans-serif;
+    background: var(--bg);
+    color: #1f2937;
+    font-size: 14px;
+    line-height: 1.5;
+  }
+
+  /* ─── Page Layout ─── */
+  .page {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 40px 32px 60px;
+  }
+
+  /* ─── Hero Header ─── */
+  .hero {
+    background: linear-gradient(135deg, #1e1b4b 0%, #312e81 40%, #4c1d95 70%, #831843 100%);
+    border-radius: 28px;
+    padding: 48px 48px 40px;
+    color: white;
+    margin-bottom: 40px;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute;
+    top: -60px; right: -60px;
+    width: 300px; height: 300px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(168,85,247,0.25) 0%, transparent 70%);
+  }
+  .hero::after {
+    content: '';
+    position: absolute;
+    bottom: -40px; left: 20%;
+    width: 200px; height: 200px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(236,72,153,0.2) 0%, transparent 70%);
+  }
+  .hero-badge {
+    display: inline-block;
+    background: rgba(255,255,255,0.15);
+    border: 1px solid rgba(255,255,255,0.25);
+    border-radius: 999px;
+    padding: 5px 16px;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    margin-bottom: 14px;
+    text-transform: uppercase;
+  }
+  .hero h1 {
+    font-size: 44px;
+    font-weight: 900;
+    line-height: 1.1;
+    margin-bottom: 8px;
+  }
+  .hero h1 span { color: #f9a8d4; }
+  .hero p.subtitle {
+    font-size: 17px;
+    opacity: 0.8;
+    margin-bottom: 28px;
+  }
+  .hero-stats {
+    display: flex;
+    gap: 24px;
+    flex-wrap: wrap;
+  }
+  .hero-stat {
+    background: rgba(255,255,255,0.1);
+    border: 1px solid rgba(255,255,255,0.2);
+    border-radius: 14px;
+    padding: 12px 20px;
+    text-align: center;
+  }
+  .hero-stat-num {
+    font-size: 26px;
+    font-weight: 900;
+    display: block;
+  }
+  .hero-stat-lbl {
+    font-size: 11px;
+    opacity: 0.7;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+  }
+
+  /* ─── Section Title ─── */
+  .section-title {
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--purple);
+    margin-bottom: 6px;
+  }
+  .section-heading {
+    font-size: 26px;
+    font-weight: 900;
+    color: #1e1b4b;
+    margin-bottom: 20px;
+  }
+  .section { margin-bottom: 52px; }
+
+  /* ─── Tech Stack ─── */
+  .tech-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+  }
+  .tech-card {
+    background: white;
+    border-radius: 18px;
+    padding: 20px 22px;
+    border: 1.5px solid #e9d5ff;
+    box-shadow: 0 2px 12px rgba(168,85,247,0.08);
+  }
+  .tech-card-label {
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: #9ca3af;
+    margin-bottom: 8px;
+  }
+  .tech-card-icon { font-size: 28px; margin-bottom: 8px; display: block; }
+  .tech-card-name { font-size: 17px; font-weight: 800; color: #1e1b4b; margin-bottom: 4px; }
+  .tech-card-desc { font-size: 12.5px; color: #6b7280; line-height: 1.6; }
+  .tech-tag {
+    display: inline-block;
+    background: #f3e8ff;
+    color: #7c3aed;
+    border-radius: 999px;
+    padding: 2px 10px;
+    font-size: 11px;
+    font-weight: 700;
+    margin: 3px 2px 0;
+  }
+
+  /* ─── Flow Diagram ─── */
+  .flow-container {
+    background: white;
+    border-radius: 24px;
+    padding: 32px 36px;
+    border: 1.5px solid #e9d5ff;
+    box-shadow: 0 4px 20px rgba(168,85,247,0.08);
+  }
+  .flow-row {
+    display: flex;
+    align-items: center;
+    gap: 0;
+    margin-bottom: 0;
+  }
+  .flow-step {
+    flex: 1;
+    background: linear-gradient(135deg, #f5f3ff, #fdf4ff);
+    border-radius: 16px;
+    padding: 16px 14px;
+    text-align: center;
+    border: 1.5px solid #ddd6fe;
+    position: relative;
+  }
+  .flow-step-icon { font-size: 26px; display: block; margin-bottom: 6px; }
+  .flow-step-name { font-size: 13px; font-weight: 800; color: #4c1d95; }
+  .flow-step-desc { font-size: 11px; color: #7c3aed; margin-top: 3px; }
+  .flow-arrow {
+    font-size: 20px;
+    color: #c084fc;
+    margin: 0 6px;
+    flex-shrink: 0;
+  }
+  .flow-note {
+    margin-top: 16px;
+    background: #fef3c7;
+    border: 1.5px solid #fcd34d;
+    border-radius: 12px;
+    padding: 10px 16px;
+    font-size: 12.5px;
+    color: #92400e;
+  }
+  .flow-note strong { color: #b45309; }
+
+  /* ─── Rock Grid ─── */
+  .rocks-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+  }
+  .rock-card {
+    background: white;
+    border-radius: 20px;
+    padding: 22px 20px;
+    border: 1.5px solid #fbcfe8;
+    box-shadow: 0 3px 14px rgba(236,72,153,0.08);
+  }
+  .rock-card.mystery {
+    background: linear-gradient(160deg, #0d0020, #1a0535);
+    border-color: #7c3aed;
+    box-shadow: 0 6px 28px rgba(124,58,237,0.4);
+  }
+  .rock-card-header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 14px;
+  }
+  .rock-dot {
+    width: 44px;
+    height: 44px;
+    border-radius: 12px;
+    flex-shrink: 0;
+  }
+  .rock-name-th { font-size: 16px; font-weight: 800; color: #1f2937; }
+  .rock-name-en { font-size: 11px; color: #9ca3af; font-weight: 600; }
+  .rock-mystery .rock-name-th { color: #e9d5ff; }
+  .rock-mystery .rock-name-en { color: #c084fc; }
+  .rock-props { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+  .rock-prop {
+    background: #fdf4ff;
+    border-radius: 10px;
+    padding: 7px 10px;
+  }
+  .rock-prop-label { font-size: 10px; color: #9ca3af; font-weight: 700; text-transform: uppercase; letter-spacing: 0.5px; }
+  .rock-prop-val { font-size: 12px; color: #374151; font-weight: 600; margin-top: 2px; }
+  .rock-mystery .rock-prop { background: rgba(139,92,246,0.15); }
+  .rock-mystery .rock-prop-label { color: #c084fc; }
+  .rock-mystery .rock-prop-val { color: #e9d5ff; }
+  .rock-fact {
+    margin-top: 10px;
+    background: #fef9c3;
+    border-radius: 8px;
+    padding: 7px 10px;
+    font-size: 11.5px;
+    color: #78350f;
+  }
+  .rock-mystery .rock-fact { background: rgba(124,58,237,0.2); color: #c4b5fd; }
+
+  /* ─── Mini-Games ─── */
+  .games-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 16px;
+  }
+  .game-card {
+    background: white;
+    border-radius: 20px;
+    padding: 24px 18px;
+    border: 1.5px solid #e0e7ff;
+    box-shadow: 0 3px 14px rgba(99,102,241,0.08);
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .game-card.mystery-game {
+    background: linear-gradient(135deg, #f5f3ff, #fdf4ff);
+    border-color: #a78bfa;
+  }
+  .game-number {
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: #9ca3af;
+  }
+  .game-icon { font-size: 36px; }
+  .game-name { font-size: 17px; font-weight: 900; color: #1e1b4b; }
+  .game-desc { font-size: 13px; color: #6b7280; line-height: 1.6; }
+  .game-mechanic {
+    background: #f0f9ff;
+    border-radius: 10px;
+    padding: 8px 12px;
+    font-size: 12px;
+    color: #0369a1;
+    font-weight: 600;
+    border-left: 3px solid #38bdf8;
+  }
+  .game-stars {
+    display: flex;
+    gap: 8px;
+    margin-top: 4px;
+  }
+  .star-rule {
+    background: #fef9c3;
+    border-radius: 8px;
+    padding: 5px 10px;
+    font-size: 11.5px;
+    color: #78350f;
+    font-weight: 600;
+  }
+  .game-lock-note {
+    font-size: 11.5px;
+    color: #dc2626;
+    font-weight: 700;
+    background: #fef2f2;
+    border-radius: 8px;
+    padding: 5px 10px;
+  }
+
+  /* ─── Card System ─── */
+  .cards-row {
+    display: flex;
+    gap: 16px;
+    align-items: stretch;
+  }
+  .card-level-box {
+    flex: 1;
+    border-radius: 18px;
+    padding: 22px 18px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .card-level-box.lv0 { background: #f9fafb; border: 1.5px solid #e5e7eb; }
+  .card-level-box.lv1 { background: linear-gradient(135deg, #fafafa, #f9fafb); border: 1.5px solid #d1d5db; }
+  .card-level-box.lv2 { background: linear-gradient(135deg, #fef3c7, #fffbeb); border: 1.5px solid #fcd34d; }
+  .card-level-box.lv3 {
+    background: linear-gradient(135deg, #fdf4ff, #f5f3ff);
+    border: 1.5px solid #c084fc;
+    box-shadow: 0 4px 20px rgba(168,85,247,0.15);
+  }
+  .card-level-box.lv4 {
+    background: linear-gradient(135deg, #0d0020, #1a0535, #0a0d2e);
+    border: 1.5px solid #7c3aed;
+    box-shadow: 0 6px 28px rgba(124,58,237,0.4);
+  }
+  .card-lv-label { font-size: 20px; font-weight: 900; }
+  .card-lv-box.lv4 .card-lv-label { color: #e9d5ff; }
+  .card-lv-th { font-size: 16px; font-weight: 800; color: #374151; }
+  .card-lv-box.lv4 .card-lv-th { color: white; }
+  .card-lv-cond { font-size: 12px; color: #6b7280; line-height: 1.5; margin-top: 4px; }
+  .card-lv-box.lv4 .card-lv-cond { color: #c4b5fd; }
+  .card-lv-badge {
+    display: inline-block;
+    border-radius: 999px;
+    padding: 3px 12px;
+    font-size: 11px;
+    font-weight: 800;
+    margin-top: 4px;
+    width: fit-content;
+  }
+  .badge-lv1 { background: #f3f4f6; color: #6b7280; }
+  .badge-lv2 { background: #fef3c7; color: #92400e; }
+  .badge-lv3 { background: linear-gradient(135deg, #fde68a, #f59e0b); color: #7c2d12; }
+  .badge-lv4 { background: linear-gradient(135deg, #a855f7, #7c3aed); color: white; }
+
+  /* ─── API ─── */
+  .api-groups { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; }
+  .api-group {
+    background: white;
+    border-radius: 18px;
+    padding: 20px 22px;
+    border: 1.5px solid #e0e7ff;
+    box-shadow: 0 2px 10px rgba(99,102,241,0.07);
+  }
+  .api-group-title {
+    font-size: 13px;
+    font-weight: 800;
+    color: #4338ca;
+    margin-bottom: 12px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .api-route {
+    display: flex;
+    align-items: baseline;
+    gap: 8px;
+    margin-bottom: 8px;
+    font-size: 12.5px;
+    line-height: 1.5;
+  }
+  .method {
+    display: inline-block;
+    font-size: 10px;
+    font-weight: 800;
+    border-radius: 5px;
+    padding: 2px 7px;
+    flex-shrink: 0;
+  }
+  .method.get { background: #dcfce7; color: #166534; }
+  .method.post { background: #dbeafe; color: #1d4ed8; }
+  .method.put { background: #fef3c7; color: #92400e; }
+  .endpoint { font-family: 'Courier New', monospace; font-size: 11.5px; color: #6366f1; flex-shrink: 0; }
+  .route-desc { color: #6b7280; font-size: 11.5px; }
+
+  /* ─── DB Schema ─── */
+  .schema-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; }
+  .table-card {
+    background: white;
+    border-radius: 18px;
+    padding: 20px 22px;
+    border: 1.5px solid #d1fae5;
+    box-shadow: 0 2px 10px rgba(34,197,94,0.07);
+  }
+  .table-name {
+    font-size: 14px;
+    font-weight: 800;
+    color: #065f46;
+    margin-bottom: 12px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .col-row { display: flex; gap: 8px; margin-bottom: 6px; align-items: baseline; }
+  .col-name { font-family: monospace; font-size: 12px; color: #059669; font-weight: 700; min-width: 140px; }
+  .col-type { font-size: 11px; color: #9ca3af; }
+  .col-note { font-size: 11px; color: #f59e0b; font-weight: 600; }
+
+  /* ─── Progression ─── */
+  .progression-box {
+    background: white;
+    border-radius: 24px;
+    padding: 32px 36px;
+    border: 1.5px solid #fce7f3;
+    box-shadow: 0 4px 20px rgba(236,72,153,0.07);
+  }
+  .prog-row {
+    display: flex;
+    align-items: stretch;
+    gap: 12px;
+    margin-bottom: 12px;
+  }
+  .prog-item {
+    flex: 1;
+    border-radius: 14px;
+    padding: 14px 16px;
+    position: relative;
+  }
+  .prog-item.pink { background: #fdf2f8; border: 1.5px solid #f9a8d4; }
+  .prog-item.purple { background: #f5f3ff; border: 1.5px solid #c4b5fd; }
+  .prog-item.amber { background: #fffbeb; border: 1.5px solid #fcd34d; }
+  .prog-item.mystery { background: linear-gradient(135deg,#0d0020,#1a0535); border: 1.5px solid #7c3aed; }
+  .prog-item-icon { font-size: 20px; margin-bottom: 6px; display: block; }
+  .prog-item-title { font-size: 13px; font-weight: 800; color: #1f2937; }
+  .prog-item.mystery .prog-item-title { color: #e9d5ff; }
+  .prog-item-body { font-size: 12px; color: #6b7280; margin-top: 4px; }
+  .prog-item.mystery .prog-item-body { color: #c4b5fd; }
+  .prog-arrow-row { display: flex; align-items: center; justify-content: center; margin: -4px 0; }
+  .prog-arrow { font-size: 22px; color: #d1d5db; }
+
+  /* ─── Folder ─── */
+  .folder-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+  .folder-card {
+    background: white;
+    border-radius: 18px;
+    padding: 20px 22px;
+    border: 1.5px solid #e0e7ff;
+    box-shadow: 0 2px 10px rgba(99,102,241,0.07);
+  }
+  .folder-title { font-size: 14px; font-weight: 800; color: #4338ca; margin-bottom: 12px; }
+  .file-item { font-size: 12px; color: #374151; margin-bottom: 5px; font-family: monospace; }
+  .file-item span { color: #9ca3af; font-size: 11px; }
+  .file-dir { color: #6366f1; font-weight: 700; }
+
+  /* ─── Footer ─── */
+  .footer {
+    background: linear-gradient(135deg, #1e1b4b, #312e81);
+    border-radius: 20px;
+    padding: 28px 36px;
+    color: rgba(255,255,255,0.7);
+    font-size: 13px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .footer strong { color: white; }
+
+  /* ─── Divider ─── */
+  .divider {
+    height: 1px;
+    background: linear-gradient(90deg, transparent, #e9d5ff, transparent);
+    margin: 40px 0;
+  }
+
+  /* Print */
+  @media print {
+    body { background: white; }
+    .page { padding: 20px; }
+  }
+</style>
+</head>
+<body>
+<div class="page">
+
+  <!-- ═══════════════════════════════════════════
+       HERO
+  ═══════════════════════════════════════════ -->
+  <div class="hero">
+    <div class="hero-badge">📋 System Documentation</div>
+    <h1>🪨 RockQuest<br><span>นักสำรวจหินน้อย</span></h1>
+    <p class="subtitle">เว็บเกมการศึกษา วิทยาศาสตร์ ป.1 · หน่วยที่ 7: หินในธรรมชาติ<br>สำหรับ iPad (Landscape 1024×768+) · Touch-first</p>
+    <div class="hero-stats">
+      <div class="hero-stat">
+        <span class="hero-stat-num">5+1</span>
+        <span class="hero-stat-lbl">ชนิดหิน</span>
+      </div>
+      <div class="hero-stat">
+        <span class="hero-stat-num">3</span>
+        <span class="hero-stat-lbl">Mini-games / หิน</span>
+      </div>
+      <div class="hero-stat">
+        <span class="hero-stat-num">6</span>
+        <span class="hero-stat-lbl">การ์ดสะสม</span>
+      </div>
+      <div class="hero-stat">
+        <span class="hero-stat-num">4</span>
+        <span class="hero-stat-lbl">ระดับการ์ด</span>
+      </div>
+      <div class="hero-stat">
+        <span class="hero-stat-num">9★</span>
+        <span class="hero-stat-lbl">คะแนนสูงสุด/หิน</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════════════════════
+       TECH STACK
+  ═══════════════════════════════════════════ -->
+  <div class="section">
+    <div class="section-title">⚙️ Technology Stack</div>
+    <div class="section-heading">เทคโนโลยีที่ใช้</div>
+    <div class="tech-grid">
+      <div class="tech-card">
+        <div class="tech-card-label">Frontend</div>
+        <span class="tech-card-icon">⚛️</span>
+        <div class="tech-card-name">React 18 + Vite</div>
+        <div class="tech-card-desc">SPA สำหรับ iPad landscape · Auto fullscreen · Touch drag &amp; drop</div>
+        <div>
+          <span class="tech-tag">React Router</span>
+          <span class="tech-tag">Bootstrap 5</span>
+          <span class="tech-tag">Axios</span>
+          <span class="tech-tag">@dnd-kit</span>
+        </div>
+      </div>
+      <div class="tech-card">
+        <div class="tech-card-label">Backend</div>
+        <span class="tech-card-icon">🟢</span>
+        <div class="tech-card-name">Node.js + Express</div>
+        <div class="tech-card-desc">REST API · Port 4000 · CORS กำหนดให้ตรงกับ frontend URL</div>
+        <div>
+          <span class="tech-tag">Express Router</span>
+          <span class="tech-tag">mysql2</span>
+          <span class="tech-tag">dotenv</span>
+          <span class="tech-tag">nodemon</span>
+        </div>
+      </div>
+      <div class="tech-card">
+        <div class="tech-card-label">Database + Infrastructure</div>
+        <span class="tech-card-icon">🐬</span>
+        <div class="tech-card-name">MySQL 8 via Docker</div>
+        <div class="tech-card-desc">Character set utf8mb4 · Auto-init ด้วย init.sql + seed.sql</div>
+        <div>
+          <span class="tech-tag">Docker Compose</span>
+          <span class="tech-tag">MySQL 8</span>
+          <span class="tech-tag">utf8mb4</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="divider"></div>
+
+  <!-- ═══════════════════════════════════════════
+       USER FLOW
+  ═══════════════════════════════════════════ -->
+  <div class="section">
+    <div class="section-title">🗺️ User Flow</div>
+    <div class="section-heading">การเดินทางของผู้เล่น</div>
+    <div class="flow-container">
+      <div class="flow-row">
+        <div class="flow-step">
+          <span class="flow-step-icon">🚪</span>
+          <div class="flow-step-name">Login / Register</div>
+          <div class="flow-step-desc">รหัสนักเรียน + ชื่อ</div>
+        </div>
+        <div class="flow-arrow">→</div>
+        <div class="flow-step">
+          <span class="flow-step-icon">🏠</span>
+          <div class="flow-step-name">Home Page</div>
+          <div class="flow-step-desc">เลือกหิน 5 ชนิด</div>
+        </div>
+        <div class="flow-arrow">→</div>
+        <div class="flow-step">
+          <span class="flow-step-icon">📖</span>
+          <div class="flow-step-name">Rock Detail</div>
+          <div class="flow-step-desc">ข้อมูล + เลือก Game</div>
+        </div>
+        <div class="flow-arrow">→</div>
+        <div class="flow-step" style="background: linear-gradient(135deg,#e0e7ff,#ede9fe); border-color: #a5b4fc;">
+          <span class="flow-step-icon">🎮</span>
+          <div class="flow-step-name">Game 1, 2, 3</div>
+          <div class="flow-step-desc">เล่นตามลำดับ unlock</div>
+        </div>
+        <div class="flow-arrow">→</div>
+        <div class="flow-step" style="background: linear-gradient(135deg,#fef9c3,#fffbeb); border-color: #fcd34d;">
+          <span class="flow-step-icon">🏆</span>
+          <div class="flow-step-name">Result Page</div>
+          <div class="flow-step-desc">ดาว + Card upgrade</div>
+        </div>
+        <div class="flow-arrow">→</div>
+        <div class="flow-step" style="background: linear-gradient(135deg,#0d0020,#1a0535); border-color: #7c3aed; color: white;">
+          <span class="flow-step-icon">🔮</span>
+          <div class="flow-step-name" style="color:#e9d5ff;">Mystery Game</div>
+          <div class="flow-step-desc" style="color:#c4b5fd;">หิน 5 ชนิด แรร์ ครบ</div>
+        </div>
+      </div>
+      <div class="flow-note">
+        <strong>🔓 เงื่อนไข Unlock:</strong>
+        Game 1 → เล่นได้เลย &nbsp;|&nbsp;
+        Game 2 → Game 1 ต้องได้ ≥1★ &nbsp;|&nbsp;
+        Game 3 → Game 2 ต้องได้ ≥1★ &nbsp;|&nbsp;
+        Mystery → หิน 5 ชนิดต้องได้การ์ดระดับ <strong>แรร์ (level 3)</strong> ครบทุกใบ
+      </div>
+    </div>
+  </div>
+
+  <div class="divider"></div>
+
+  <!-- ═══════════════════════════════════════════
+       ROCK TYPES
+  ═══════════════════════════════════════════ -->
+  <div class="section">
+    <div class="section-title">🪨 Rock Database</div>
+    <div class="section-heading">หิน 5+1 ชนิด</div>
+    <div class="rocks-grid">
+      <div class="rock-card">
+        <div class="rock-card-header">
+          <div class="rock-dot" style="background:#7a7a7a; border-radius:12px;"></div>
+          <div>
+            <div class="rock-name-th">🌋 หินพัมมิซ</div>
+            <div class="rock-name-en">Pumice · slug: pumice</div>
+          </div>
+        </div>
+        <div class="rock-props">
+          <div class="rock-prop"><div class="rock-prop-label">🎨 สี</div><div class="rock-prop-val">สีเทาเข้ม</div></div>
+          <div class="rock-prop"><div class="rock-prop-label">〰️ ลวดลาย</div><div class="rock-prop-val">ไม่เป็นชั้น</div></div>
+          <div class="rock-prop"><div class="rock-prop-label">✋ เนื้อหิน</div><div class="rock-prop-val">หยาบ มีรูพรุน</div></div>
+          <div class="rock-prop"><div class="rock-prop-label">🪙 ความแข็ง</div><div class="rock-prop-val">อ่อน (เหรียญขูดได้)</div></div>
+        </div>
+        <div class="rock-fact">⚡ เกิดจากลาวาภูเขาไฟ · ใช้: ขัดผิว, กรองน้ำ · พบ: กาญจนบุรี</div>
+      </div>
+
+      <div class="rock-card">
+        <div class="rock-card-header">
+          <div class="rock-dot" style="background:#8B6914; border-radius:12px;"></div>
+          <div>
+            <div class="rock-name-th">🏔️ หินดินดาน</div>
+            <div class="rock-name-en">Shale · slug: shale</div>
+          </div>
+        </div>
+        <div class="rock-props">
+          <div class="rock-prop"><div class="rock-prop-label">🎨 สี</div><div class="rock-prop-val">สีน้ำตาลเข้ม</div></div>
+          <div class="rock-prop"><div class="rock-prop-label">〰️ ลวดลาย</div><div class="rock-prop-val">ไม่เป็นชั้น</div></div>
+          <div class="rock-prop"><div class="rock-prop-label">✋ เนื้อหิน</div><div class="rock-prop-val">ละเอียด</div></div>
+          <div class="rock-prop"><div class="rock-prop-label">🪙 ความแข็ง</div><div class="rock-prop-val">อ่อน (เหรียญขูดได้)</div></div>
+        </div>
+        <div class="rock-fact">💡 เกิดจากตะกอนดินทับถม · ใช้: ทำอิฐ, เซรามิก · พบ: ทั่วไทย</div>
+      </div>
+
+      <div class="rock-card">
+        <div class="rock-card-header">
+          <div class="rock-dot" style="background:#C0C0C0; border-radius:12px;"></div>
+          <div>
+            <div class="rock-name-th">🏛️ หินอ่อน</div>
+            <div class="rock-name-en">Marble · slug: marble</div>
+          </div>
+        </div>
+        <div class="rock-props">
+          <div class="rock-prop"><div class="rock-prop-label">🎨 สี</div><div class="rock-prop-val">สีเทาอ่อน</div></div>
+          <div class="rock-prop"><div class="rock-prop-label">〰️ ลวดลาย</div><div class="rock-prop-val">เรียงเป็นชั้น</div></div>
+          <div class="rock-prop"><div class="rock-prop-label">✋ เนื้อหิน</div><div class="rock-prop-val">ละเอียด</div></div>
+          <div class="rock-prop"><div class="rock-prop-label">🪙 ความแข็ง</div><div class="rock-prop-val">แข็ง (เหรียญขูดไม่ได้)</div></div>
+        </div>
+        <div class="rock-fact">💎 หินปูนผ่านความร้อน+แรงดัน · ใช้: อาคาร, ประติมากรรม · พบ: สระบุรี</div>
+      </div>
+
+      <div class="rock-card">
+        <div class="rock-card-header">
+          <div class="rock-dot" style="background:#A09070; border-radius:12px;"></div>
+          <div>
+            <div class="rock-name-th">🌊 กรวด</div>
+            <div class="rock-name-en">Gravel · slug: gravel</div>
+          </div>
+        </div>
+        <div class="rock-props">
+          <div class="rock-prop"><div class="rock-prop-label">🎨 สี</div><div class="rock-prop-val">สีผสม (เทา/น้ำตาล)</div></div>
+          <div class="rock-prop"><div class="rock-prop-label">〰️ ลวดลาย</div><div class="rock-prop-val">ลวดลายผสม</div></div>
+          <div class="rock-prop"><div class="rock-prop-label">✋ เนื้อหิน</div><div class="rock-prop-val">หยาบ ก้อนกลมมน</div></div>
+          <div class="rock-prop"><div class="rock-prop-label">🪙 ความแข็ง</div><div class="rock-prop-val">ปานกลาง</div></div>
+        </div>
+        <div class="rock-fact">🌀 เกิดจากการสึกกร่อนของหินโดยน้ำ · ใช้: ถมพื้น, ทางเดิน · พบ: แม่น้ำทั่วไทย</div>
+      </div>
+
+      <div class="rock-card">
+        <div class="rock-card-header">
+          <div class="rock-dot" style="background:#C8A898; border-radius:12px;"></div>
+          <div>
+            <div class="rock-name-th">🏗️ หินแกรนิต</div>
+            <div class="rock-name-en">Granite · slug: granite</div>
+          </div>
+        </div>
+        <div class="rock-props">
+          <div class="rock-prop"><div class="rock-prop-label">🎨 สี</div><div class="rock-prop-val">เทาอมชมพู มีจุดหลายสี</div></div>
+          <div class="rock-prop"><div class="rock-prop-label">〰️ ลวดลาย</div><div class="rock-prop-val">จุดและผลึก</div></div>
+          <div class="rock-prop"><div class="rock-prop-label">✋ เนื้อหิน</div><div class="rock-prop-val">หยาบ</div></div>
+          <div class="rock-prop"><div class="rock-prop-label">🪙 ความแข็ง</div><div class="rock-prop-val">แข็งมาก (เหรียญขูดไม่ได้)</div></div>
+        </div>
+        <div class="rock-fact">🔥 หินอัคนีที่แข็งที่สุด · ใช้: เคาน์เตอร์, พื้น · พบ: เกาะสมุย, กาญจนบุรี</div>
+      </div>
+
+      <div class="rock-card mystery">
+        <div class="rock-card-header rock-mystery">
+          <div class="rock-dot" style="background: linear-gradient(135deg,#4b0082,#1a0535,#2d0b5a); border-radius:12px; border: 1px solid #7c3aed;"></div>
+          <div>
+            <div class="rock-name-th rock-mystery" style="color:#e9d5ff;">🔮 ลาบราดอไรต์ (แนะนำ)</div>
+            <div class="rock-name-en rock-mystery" style="color:#c084fc;">Labradorite · slug: mystery</div>
+          </div>
+        </div>
+        <div class="rock-props">
+          <div class="rock-prop" style="background:rgba(139,92,246,0.15);"><div class="rock-prop-label" style="color:#c084fc;">🎨 สี</div><div class="rock-prop-val" style="color:#e9d5ff;">เทาเงิน → วาบสีน้ำเงิน/เขียว/ทอง</div></div>
+          <div class="rock-prop" style="background:rgba(139,92,246,0.15);"><div class="rock-prop-label" style="color:#c084fc;">〰️ ลวดลาย</div><div class="rock-prop-val" style="color:#e9d5ff;">เรียงชั้น ประกาย labradorescence</div></div>
+          <div class="rock-prop" style="background:rgba(139,92,246,0.15);"><div class="rock-prop-label" style="color:#c084fc;">✋ เนื้อหิน</div><div class="rock-prop-val" style="color:#e9d5ff;">เรียบมัน</div></div>
+          <div class="rock-prop" style="background:rgba(139,92,246,0.15);"><div class="rock-prop-label" style="color:#c084fc;">🪙 ความแข็ง</div><div class="rock-prop-val" style="color:#e9d5ff;">แข็งปานกลาง (Mohs 6–6.5)</div></div>
+        </div>
+        <div class="rock-fact" style="background:rgba(124,58,237,0.2);color:#c4b5fd;">✨ ปรากฏการณ์แสงพิเศษ (labradorescence) · ปลดล็อกหลัง การ์ดแรร์ครบ 5 ใบ</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="divider"></div>
+
+  <!-- ═══════════════════════════════════════════
+       MINI-GAMES
+  ═══════════════════════════════════════════ -->
+  <div class="section">
+    <div class="section-title">🎮 Mini-Games</div>
+    <div class="section-heading">3 เกมต่อหิน + เกมลึกลับ</div>
+    <div class="games-grid">
+      <div class="game-card">
+        <div class="game-number">Game 1 · ปลดล็อกอัตโนมัติ</div>
+        <div class="game-icon">🔍</div>
+        <div class="game-name">สำรวจหิน</div>
+        <div class="game-desc">ลากแว่นขยายบนรูปหินเพื่อค้นพบ 4 จุดลักษณะ แล้วตอบคำถาม 4 ข้อ</div>
+        <div class="game-mechanic">🖱️ Drag แว่นขยาย → hover จุด → คำถามปรากฏ → เลือกคำตอบ</div>
+        <div style="font-size:12px; color:#6b7280; margin-top:4px;">ต้องค้นพบ 4/4 จุด + ตอบครบก่อนส่ง</div>
+        <div class="game-stars">
+          <span class="star-rule">★★★ = 4/4 ถูก</span>
+          <span class="star-rule">★★ = 3/4</span>
+          <span class="star-rule">★ = 1-2/4</span>
+        </div>
+      </div>
+
+      <div class="game-card">
+        <div class="game-number">Game 2 · ต้อง Game 1 ≥1★</div>
+        <div class="game-icon">🧠</div>
+        <div class="game-name">จำลักษณะ</div>
+        <div class="game-desc">ตอบคำถาม 6 ข้อ โดยไม่มีรูปหินช่วย ทุกข้อมีนับถอยหลัง 20 วินาที</div>
+        <div class="game-mechanic">⏱️ 20 วินาที/ข้อ · หมดเวลา = ผิดอัตโนมัติ</div>
+        <div style="font-size:12px; color:#6b7280; margin-top:4px;">6 ข้อ: สี, ลวดลาย, เนื้อหิน, ความแข็ง, ประโยชน์, ขูดเหรียญ</div>
+        <div class="game-stars">
+          <span class="star-rule">★★★ = 6/6 ทันเวลา</span>
+          <span class="star-rule">★★ = 4+/6</span>
+          <span class="star-rule">★ = 2+/6</span>
+        </div>
+      </div>
+
+      <div class="game-card">
+        <div class="game-number">Game 3 · ต้อง Game 2 ≥1★</div>
+        <div class="game-icon">🔨</div>
+        <div class="game-name">ทดสอบและใช้งาน</div>
+        <div class="game-desc">ลากเหรียญขูดบนหิน → ดูผล → ตอบว่าหินแข็งหรืออ่อน → เลือกประโยชน์ของหิน</div>
+        <div class="game-mechanic">🪙 Drag เหรียญ → ขูดหิน → เห็นรอย/ไม่เห็น → ตัดสินความแข็ง</div>
+        <div style="font-size:12px; color:#6b7280; margin-top:4px;">3 ส่วน: ขูดเหรียญ + ตอบความแข็ง + เลือกประโยชน์</div>
+        <div class="game-stars">
+          <span class="star-rule">★★★ = ไม่ผิดเลย</span>
+          <span class="star-rule">★★ = ผิด ≤2</span>
+          <span class="star-rule">★ = ผิดมากกว่า</span>
+        </div>
+      </div>
+
+      <div class="game-card mystery-game">
+        <div class="game-number">Mystery Game · ปลดล็อกหลังแรร์ครบ 5</div>
+        <div class="game-icon">🔮</div>
+        <div class="game-name">หินลึกลับ</div>
+        <div class="game-desc">3 รอบ เกมพิเศษ เพื่อปลดล็อกการ์ดลึกลับ (ลาบราดอไรต์)</div>
+        <div class="game-mechanic">🌟 เล่นได้ซ้ำ หลังจากปลดล็อกแล้ว</div>
+        <div style="font-size:12px; color:#7c3aed; margin-top:4px;">การ์ดระดับ 4 — ✦ ลึกลับ</div>
+        <div class="game-lock-note">🔒 ต้องได้การ์ดระดับแรร์ (level 3) ครบทั้ง 5 หินก่อน</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="divider"></div>
+
+  <!-- ═══════════════════════════════════════════
+       CARD SYSTEM
+  ═══════════════════════════════════════════ -->
+  <div class="section">
+    <div class="section-title">🃏 Card Collection System</div>
+    <div class="section-heading">ระบบการ์ดสะสม 4 ระดับ + กระเป๋าหิน 6 ช่อง</div>
+    <div class="cards-row">
+      <div class="card-level-box lv1">
+        <div style="font-size:32px;">⬜</div>
+        <div style="font-size:11px;font-weight:800;letter-spacing:1px;color:#9ca3af;">LEVEL 1</div>
+        <div style="font-size:18px;font-weight:900;color:#374151;">ธรรมดา</div>
+        <span class="card-lv-badge badge-lv1">Common</span>
+        <div style="font-size:12px;color:#6b7280;margin-top:6px;line-height:1.6;">ได้รับเมื่อเล่น Game ใด Game หนึ่ง<br>ครั้งแรก (ได้ ≥1★)<br><strong>รวมดาว ≥1</strong></div>
+      </div>
+      <div style="display:flex;align-items:center;font-size:24px;color:#d1d5db;">→</div>
+      <div class="card-level-box lv2">
+        <div style="font-size:32px;">🟡</div>
+        <div style="font-size:11px;font-weight:800;letter-spacing:1px;color:#b45309;">LEVEL 2</div>
+        <div style="font-size:18px;font-weight:900;color:#92400e;">สำรวจ</div>
+        <span class="card-lv-badge badge-lv2">Explorer</span>
+        <div style="font-size:12px;color:#78350f;margin-top:6px;line-height:1.6;">รวมดาว ≥6 AND มีเกมที่ได้<br>3★ อย่างน้อย 1 เกม</div>
+      </div>
+      <div style="display:flex;align-items:center;font-size:24px;color:#d1d5db;">→</div>
+      <div class="card-level-box lv3">
+        <div style="font-size:32px;">💜</div>
+        <div style="font-size:11px;font-weight:800;letter-spacing:1px;color:#7c3aed;">LEVEL 3</div>
+        <div style="font-size:18px;font-weight:900;color:#4c1d95;">แรร์</div>
+        <span class="card-lv-badge badge-lv3">⭐ Rare</span>
+        <div style="font-size:12px;color:#6b7280;margin-top:6px;line-height:1.6;">รวมดาวครบ 9★<br>(3★ ทั้ง 3 Game)<br><strong style="color:#7c3aed;">ปลดล็อก Mystery Game!</strong></div>
+      </div>
+      <div style="display:flex;align-items:center;font-size:24px;color:#7c3aed;">→</div>
+      <div class="card-level-box lv4">
+        <div style="font-size:32px;">🔮</div>
+        <div style="font-size:11px;font-weight:800;letter-spacing:1px;color:#c084fc;">LEVEL 4</div>
+        <div style="font-size:18px;font-weight:900;color:#e9d5ff;">✦ ลึกลับ</div>
+        <span class="card-lv-badge badge-lv4">🔮 Mystery</span>
+        <div style="font-size:12px;color:#c4b5fd;margin-top:6px;line-height:1.6;">ปลดล็อกหลังเล่น Mystery Game<br>การ์ดใบที่ 6 (ช่องล็อค 🔒)<br>หิน: <strong style="color:#e9d5ff;">ลาบราดอไรต์</strong></div>
+      </div>
+    </div>
+
+    <div style="margin-top:20px; background:white; border-radius:18px; padding:20px 24px; border:1.5px solid #e9d5ff;">
+      <div style="font-size:14px;font-weight:800;color:#4c1d95;margin-bottom:12px;">🎒 กระเป๋าหิน (Pocket Modal) — 6 ช่อง</div>
+      <div style="display:flex;gap:12px;flex-wrap:wrap;">
+        <div style="background:#fdf4ff;border:1.5px solid #e9d5ff;border-radius:12px;padding:10px 16px;font-size:12.5px;text-align:center;min-width:90px;">
+          <div style="font-size:20px;">🪨</div><div style="font-weight:700;color:#1e1b4b;">ช่อง 1</div><div style="color:#9ca3af;">หินพัมมิซ</div>
+        </div>
+        <div style="background:#fdf4ff;border:1.5px solid #e9d5ff;border-radius:12px;padding:10px 16px;font-size:12.5px;text-align:center;min-width:90px;">
+          <div style="font-size:20px;">🪨</div><div style="font-weight:700;color:#1e1b4b;">ช่อง 2</div><div style="color:#9ca3af;">หินดินดาน</div>
+        </div>
+        <div style="background:#fdf4ff;border:1.5px solid #e9d5ff;border-radius:12px;padding:10px 16px;font-size:12.5px;text-align:center;min-width:90px;">
+          <div style="font-size:20px;">🪨</div><div style="font-weight:700;color:#1e1b4b;">ช่อง 3</div><div style="color:#9ca3af;">หินอ่อน</div>
+        </div>
+        <div style="background:#fdf4ff;border:1.5px solid #e9d5ff;border-radius:12px;padding:10px 16px;font-size:12.5px;text-align:center;min-width:90px;">
+          <div style="font-size:20px;">🪨</div><div style="font-weight:700;color:#1e1b4b;">ช่อง 4</div><div style="color:#9ca3af;">กรวด</div>
+        </div>
+        <div style="background:#fdf4ff;border:1.5px solid #e9d5ff;border-radius:12px;padding:10px 16px;font-size:12.5px;text-align:center;min-width:90px;">
+          <div style="font-size:20px;">🪨</div><div style="font-weight:700;color:#1e1b4b;">ช่อง 5</div><div style="color:#9ca3af;">หินแกรนิต</div>
+        </div>
+        <div style="background:linear-gradient(135deg,#0d0020,#1a0535);border:1.5px solid #7c3aed;border-radius:12px;padding:10px 16px;font-size:12.5px;text-align:center;min-width:90px;box-shadow:0 4px 14px rgba(124,58,237,0.4);">
+          <div style="font-size:20px;">🔒</div><div style="font-weight:700;color:#e9d5ff;">ช่อง 6</div><div style="color:#c084fc;">ลึกลับ</div>
+        </div>
+      </div>
+      <div style="margin-top:12px;font-size:12.5px;color:#6b7280;">ช่อง 6 มองเห็นตั้งแต่วันแรก (🔒) เพื่อกระตุ้นให้อยากปลดล็อก · Progress bar แสดง x/6 การ์ด</div>
+    </div>
+  </div>
+
+  <div class="divider"></div>
+
+  <!-- ═══════════════════════════════════════════
+       API ENDPOINTS
+  ═══════════════════════════════════════════ -->
+  <div class="section">
+    <div class="section-title">🔌 REST API</div>
+    <div class="section-heading">API Endpoints (Backend Port 4000)</div>
+    <div class="api-groups">
+      <div class="api-group">
+        <div class="api-group-title">🔐 Auth — /api/auth</div>
+        <div class="api-route">
+          <span class="method get">GET</span>
+          <span class="endpoint">/check/:student_id</span>
+          <span class="route-desc">ตรวจสอบว่ามีนักเรียนหรือไม่</span>
+        </div>
+        <div class="api-route">
+          <span class="method post">POST</span>
+          <span class="endpoint">/login</span>
+          <span class="route-desc">เข้าสู่ระบบด้วยรหัสนักเรียน</span>
+        </div>
+        <div class="api-route">
+          <span class="method post">POST</span>
+          <span class="endpoint">/register</span>
+          <span class="route-desc">สมัครสมาชิกใหม่ (student_id + name)</span>
+        </div>
+      </div>
+
+      <div class="api-group">
+        <div class="api-group-title">🪨 Rocks — /api/rocks</div>
+        <div class="api-route">
+          <span class="method get">GET</span>
+          <span class="endpoint">/</span>
+          <span class="route-desc">ดึงรายการหินทั้งหมด 5 ชนิด</span>
+        </div>
+        <div class="api-route">
+          <span class="method get">GET</span>
+          <span class="endpoint">/:slug</span>
+          <span class="route-desc">ดึงข้อมูลหินตาม slug (pumice, shale, ...)</span>
+        </div>
+      </div>
+
+      <div class="api-group">
+        <div class="api-group-title">📊 Progress — /api/progress</div>
+        <div class="api-route">
+          <span class="method get">GET</span>
+          <span class="endpoint">/:student_id</span>
+          <span class="route-desc">ดึง progress ทั้งหมดของนักเรียน</span>
+        </div>
+        <div class="api-route">
+          <span class="method post">POST</span>
+          <span class="endpoint">/save</span>
+          <span class="route-desc">บันทึกผลเกม (student, rock, game, stars, score)</span>
+        </div>
+      </div>
+
+      <div class="api-group">
+        <div class="api-group-title">🃏 Cards — /api/cards</div>
+        <div class="api-route">
+          <span class="method get">GET</span>
+          <span class="endpoint">/:student_id</span>
+          <span class="route-desc">ดึงการ์ดทั้งหมดของนักเรียน</span>
+        </div>
+        <div class="api-route">
+          <span class="method put">PUT</span>
+          <span class="endpoint">/upgrade</span>
+          <span class="route-desc">อัปเกรดระดับการ์ด (card_level)</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="divider"></div>
+
+  <!-- ═══════════════════════════════════════════
+       DATABASE SCHEMA
+  ═══════════════════════════════════════════ -->
+  <div class="section">
+    <div class="section-title">🗄️ Database Schema</div>
+    <div class="section-heading">MySQL 8 · rockquest_db · ตาราง 4 ตาราง</div>
+    <div class="schema-grid">
+      <div class="table-card">
+        <div class="table-name">👤 students</div>
+        <div class="col-row"><span class="col-name">id</span><span class="col-type">INT PK AUTO</span><span class="col-note">PK</span></div>
+        <div class="col-row"><span class="col-name">student_id</span><span class="col-type">VARCHAR(20) UNIQUE</span><span class="col-note">รหัสนักเรียน</span></div>
+        <div class="col-row"><span class="col-name">name</span><span class="col-type">VARCHAR(100)</span></div>
+        <div class="col-row"><span class="col-name">created_at</span><span class="col-type">TIMESTAMP</span></div>
+      </div>
+
+      <div class="table-card">
+        <div class="table-name">🪨 rock_types</div>
+        <div class="col-row"><span class="col-name">id</span><span class="col-type">INT PK AUTO</span></div>
+        <div class="col-row"><span class="col-name">slug</span><span class="col-type">VARCHAR(50) UNIQUE</span><span class="col-note">pumice, shale...</span></div>
+        <div class="col-row"><span class="col-name">name_th / name_en</span><span class="col-type">VARCHAR(100)</span></div>
+        <div class="col-row"><span class="col-name">color/pattern/texture/hardness_desc</span><span class="col-type">VARCHAR</span></div>
+        <div class="col-row"><span class="col-name">uses_desc, fun_fact</span><span class="col-type">TEXT</span></div>
+        <div class="col-row"><span class="col-name">image_placeholder</span><span class="col-type">VARCHAR(20)</span><span class="col-note">CSS color hex</span></div>
+      </div>
+
+      <div class="table-card">
+        <div class="table-name">🎮 game_sessions</div>
+        <div class="col-row"><span class="col-name">id</span><span class="col-type">INT PK AUTO</span></div>
+        <div class="col-row"><span class="col-name">student_id</span><span class="col-type">INT FK → students</span></div>
+        <div class="col-row"><span class="col-name">rock_type_id</span><span class="col-type">INT FK → rock_types</span></div>
+        <div class="col-row"><span class="col-name">game_number</span><span class="col-type">TINYINT (1, 2, 3)</span></div>
+        <div class="col-row"><span class="col-name">stars</span><span class="col-type">TINYINT (0-3)</span><span class="col-note">บันทึก best</span></div>
+        <div class="col-row"><span class="col-name">score</span><span class="col-type">INT</span></div>
+      </div>
+
+      <div class="table-card">
+        <div class="table-name">🃏 student_cards</div>
+        <div class="col-row"><span class="col-name">id</span><span class="col-type">INT PK AUTO</span></div>
+        <div class="col-row"><span class="col-name">student_id</span><span class="col-type">INT FK → students</span></div>
+        <div class="col-row"><span class="col-name">rock_type_id</span><span class="col-type">INT FK → rock_types</span><span class="col-note">NULL=mystery</span></div>
+        <div class="col-row"><span class="col-name">card_level</span><span class="col-type">TINYINT (0-4)</span><span class="col-note">0=ว่าง, 4=ลึกลับ</span></div>
+        <div class="col-row"><span class="col-name">UNIQUE</span><span class="col-type">(student_id, rock_type_id)</span></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="divider"></div>
+
+  <!-- ═══════════════════════════════════════════
+       FOLDER STRUCTURE
+  ═══════════════════════════════════════════ -->
+  <div class="section">
+    <div class="section-title">📁 Project Structure</div>
+    <div class="section-heading">โครงสร้าง Folder</div>
+    <div class="folder-grid">
+      <div class="folder-card">
+        <div class="folder-title">📱 frontend/src</div>
+        <div class="file-item file-dir">pages/</div>
+        <div class="file-item">  LoginPage.jsx <span>หน้า Login</span></div>
+        <div class="file-item">  RegisterPage.jsx <span>สมัครสมาชิก</span></div>
+        <div class="file-item">  HomePage.jsx <span>เลือกหิน</span></div>
+        <div class="file-item">  RockDetailPage.jsx <span>ข้อมูล+เกม</span></div>
+        <div class="file-item">  GamePage.jsx <span>Game 1/2/3</span></div>
+        <div class="file-item">  MysteryGamePage.jsx <span>Mystery</span></div>
+        <div class="file-item">  ResultPage.jsx <span>ผลการเล่น</span></div>
+        <div class="file-item file-dir" style="margin-top:8px;">components/games/</div>
+        <div class="file-item">  Game1Explorer.jsx</div>
+        <div class="file-item">  Game2Memory.jsx</div>
+        <div class="file-item">  Game3Test.jsx</div>
+        <div class="file-item">  MysteryGame.jsx</div>
+      </div>
+
+      <div class="folder-card">
+        <div class="folder-title">🧩 frontend/src (ต่อ)</div>
+        <div class="file-item file-dir">components/common/</div>
+        <div class="file-item">  Navbar.jsx <span>แถบด้านบน + กระเป๋า</span></div>
+        <div class="file-item">  Modal.jsx</div>
+        <div class="file-item">  StarRating.jsx</div>
+        <div class="file-item">  LoadingScreen.jsx</div>
+        <div class="file-item file-dir" style="margin-top:8px;">components/pocket/</div>
+        <div class="file-item">  PocketModal.jsx <span>กระเป๋าหิน 6 ช่อง</span></div>
+        <div class="file-item">  CardSlot.jsx</div>
+        <div class="file-item">  CardDetail.jsx</div>
+        <div class="file-item file-dir" style="margin-top:8px;">components/rock/</div>
+        <div class="file-item">  RockPlaceholder.jsx <span>CSS-only rock image</span></div>
+        <div class="file-item file-dir" style="margin-top:8px;">context/</div>
+        <div class="file-item">  AppContext.jsx <span>Global state (student, progress, cards)</span></div>
+      </div>
+
+      <div class="folder-card">
+        <div class="folder-title">⚙️ backend/ + docker/</div>
+        <div class="file-item file-dir">backend/src/</div>
+        <div class="file-item">  routes/ <span>auth, rocks, progress, cards</span></div>
+        <div class="file-item">  controllers/ <span>authController, rockController...</span></div>
+        <div class="file-item">  models/db.js <span>MySQL connection pool</span></div>
+        <div class="file-item">  middleware/errorHandler.js</div>
+        <div class="file-item">  server.js <span>Express entry point</span></div>
+        <div class="file-item">  .env <span>PORT, DB_HOST, DB_USER...</span></div>
+        <div class="file-item file-dir" style="margin-top:8px;">docker/mysql/</div>
+        <div class="file-item">  init.sql <span>สร้าง tables + seed data</span></div>
+        <div class="file-item">  seed.sql / seed_utf8.sql</div>
+        <div class="file-item">  docker-compose.yml <span>MySQL 8 container</span></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="divider"></div>
+
+  <!-- ═══════════════════════════════════════════
+       HOW TO RUN
+  ═══════════════════════════════════════════ -->
+  <div class="section">
+    <div class="section-title">🚀 Setup Guide</div>
+    <div class="section-heading">วิธีรันโปรเจค</div>
+    <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:16px;">
+      <div style="background:white;border-radius:18px;padding:22px 20px;border:1.5px solid #dcfce7;box-shadow:0 2px 10px rgba(34,197,94,0.08);">
+        <div style="font-size:11px;font-weight:800;letter-spacing:1.5px;text-transform:uppercase;color:#16a34a;margin-bottom:12px;">① Database</div>
+        <div style="font-family:monospace;font-size:12px;background:#f0fdf4;border-radius:10px;padding:12px 14px;color:#166534;line-height:2;">
+          cd rockquest/docker<br>
+          docker-compose up -d<br>
+          <span style="color:#86efac;"># MySQL พร้อมที่ :3306</span>
+        </div>
+      </div>
+      <div style="background:white;border-radius:18px;padding:22px 20px;border:1.5px solid #dbeafe;box-shadow:0 2px 10px rgba(59,130,246,0.08);">
+        <div style="font-size:11px;font-weight:800;letter-spacing:1.5px;text-transform:uppercase;color:#1d4ed8;margin-bottom:12px;">② Backend</div>
+        <div style="font-family:monospace;font-size:12px;background:#eff6ff;border-radius:10px;padding:12px 14px;color:#1e40af;line-height:2;">
+          cd rockquest/backend<br>
+          npm install<br>
+          npm run dev<br>
+          <span style="color:#93c5fd;"># API พร้อมที่ :4000</span>
+        </div>
+      </div>
+      <div style="background:white;border-radius:18px;padding:22px 20px;border:1.5px solid #fce7f3;box-shadow:0 2px 10px rgba(236,72,153,0.08);">
+        <div style="font-size:11px;font-weight:800;letter-spacing:1.5px;text-transform:uppercase;color:#be185d;margin-bottom:12px;">③ Frontend</div>
+        <div style="font-family:monospace;font-size:12px;background:#fdf2f8;border-radius:10px;padding:12px 14px;color:#9d174d;line-height:2;">
+          cd rockquest/frontend<br>
+          npm install<br>
+          npm run dev<br>
+          <span style="color:#f9a8d4;"># App พร้อมที่ :5173</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ─── FOOTER ─── -->
+  <div class="footer">
+    <div>
+      <strong>RockQuest · นักสำรวจหินน้อย</strong><br>
+      หน่วยที่ 7: หินในธรรมชาติ · วิทยาศาสตร์ ป.1
+    </div>
+    <div style="text-align:right;">
+      React 18 + Vite · Node.js Express · MySQL 8 Docker<br>
+      <span style="color:rgba(255,255,255,0.4);">คู่มือระบบฉบับสมบูรณ์</span>
+    </div>
+  </div>
+
+</div>
+</body>
+</html>
